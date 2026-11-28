@@ -136,6 +136,8 @@ These are manual integration and functional checks, not a comprehensive automate
 
 Additional error scenarios and automated tests are planned for future improvements.
 
+For detailed test scenarios, inputs, expected outcomes, and observed results, see the [Test Cases](tests/test-cases.md).
+
 ## Repository Structure
 
 ```text
@@ -143,12 +145,14 @@ aws-language-translation-bot/
 ├── architecture/
 │   ├── architecture-diagram.png
 │   └── README.md
+├── tests/
+│   └── test-cases.md
 ├── lambda_function.py
 ├── README.md
 └── .gitignore
 ```
 
-Additional testing documentation and automated tests may be added as the project evolves.
+Additional test cases and automated tests may be added as the project evolves.
 
 ## Key Learnings
 
