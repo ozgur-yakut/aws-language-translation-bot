@@ -1,3 +1,4 @@
+
 # AWS Language Translation Bot
 
 A serverless, conversational language translation chatbot built with **Amazon Lex V2, AWS Lambda, Amazon Translate, and Python**.
@@ -27,35 +28,15 @@ The translated text is then returned to the user through Amazon Lex.
 
 ## Architecture
 
+![AWS Language Translation Bot Architecture](architecture/architecture-diagram.png)
+
 The application follows a serverless architecture:
 
-```text
-User
-  |
-  v
-Amazon Lex V2
-  |
-  | Collects user input
-  v
-AWS Lambda (Python)
-  |
-  | Calls the Translate API using Boto3
-  v
-Amazon Translate
-  |
-  | Returns translated text
-  v
-AWS Lambda
-  |
-  | Returns a Lex V2 response
-  v
-Amazon Lex V2
-  |
-  v
-User receives translation
-```
-
-**Amazon CloudWatch** collects Lambda execution logs, while **AWS IAM** controls the Lambda function's access to Amazon Translate.
+- **Amazon Lex V2** collects user input through a conversational interface.
+- **AWS Lambda** validates inputs, processes requests using Python and Boto3, and prepares responses.
+- **Amazon Translate** performs machine translation.
+- **Amazon CloudWatch** provides Lambda execution logging and monitoring.
+- **AWS IAM** manages access permissions, including Lambda's permission to call Amazon Translate.
 
 ## Features
 
@@ -109,7 +90,7 @@ This reduces duplicated code and improves maintainability.
 
 ### Input Validation and Error Handling
 
-The Lambda function handles several error scenarios, including:
+The Lambda function includes error handling for several scenarios, including:
 
 - Missing or empty input
 - Unsupported language values
@@ -133,6 +114,12 @@ Execution logs can be inspected through Amazon CloudWatch.
 
 The application avoids logging the original text submitted for translation.
 
+### IAM Permissions
+
+The Lambda execution role includes the `translate:TranslateText` permission required to invoke Amazon Translate.
+
+IAM permissions control access to AWS services, while the Lambda execution role also enables the function to write execution logs to CloudWatch.
+
 ## Testing
 
 The application was manually tested through the AWS Lambda console and Amazon Lex V2.
@@ -147,16 +134,21 @@ The application was manually tested through the AWS Lambda console and Amazon Le
 
 These are manual integration and functional checks, not a comprehensive automated test suite.
 
+Additional error scenarios and automated tests are planned for future improvements.
+
 ## Repository Structure
 
 ```text
 aws-language-translation-bot/
+├── architecture/
+│   ├── architecture-diagram.png
+│   └── README.md
 ├── lambda_function.py
 ├── README.md
 └── .gitignore
 ```
 
-Additional architecture and testing documentation may be added as the project evolves.
+Additional testing documentation and automated tests may be added as the project evolves.
 
 ## Key Learnings
 
@@ -184,6 +176,8 @@ Potential next steps include:
 
 ## Project Status
 
-**Functional prototype** — core translation functionality, input validation, error handling, and CloudWatch logging have been manually verified.
+**Functional prototype** — core translation functionality, basic input validation, and CloudWatch logging have been manually verified.
+
+Additional error scenarios and automated tests are planned for future improvements.
 
 The project is intended for learning, experimentation, and demonstrating practical AWS and Python development skills.
