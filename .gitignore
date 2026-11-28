@@ -221,3 +221,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AWS local configuration and credentials
+.aws/
+.aws-sam/
+
+# Environment files
+.env.*
+!.env.example
+
+# macOS files
+.DS_Store
+.AppleDouble
+
+# Local editor settings
+.idea/
+.vscode/
+
+# Local backup files
+*~
+*.bak
+*.backup
